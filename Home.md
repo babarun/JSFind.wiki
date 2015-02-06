@@ -61,7 +61,7 @@ var cars=[
 
 Начнём сразу с примеров. Не обращайте внимание на "ещё..." - осталось от console.log(). Для начала выберем из массива все автомобили марки audi (<a target="_blank" href="http://jsfiddle.net/4StSw/2/">попробовать</a>):
 
-`
+<pre>
 cars.find({ brand:"audi"})
 
 //результат:
@@ -70,12 +70,12 @@ cars.find({ brand:"audi"})
 	{ brand="audi",  model="a4 allroad",  volume_engine="2",  ещё...},
 	{ brand="audi",  model="a6",  volume_engine="2",  ещё...}
 ]
-`
+</pre>
 
 
 Выберем все модели a4 марки audi (<a target="_blank" href="http://jsfiddle.net/4StSw/3/">попробовать</a>):
 
-<source lang="JavaScript">
+<pre>
 cars.find({ brand: "audi", model: "%a4%" })
 
 //результат:
@@ -83,33 +83,33 @@ cars.find({ brand: "audi", model: "%a4%" })
 	{ brand="audi",  model="a4",  volume_engine="1.8",  ещё...},
 	{ brand="audi",  model="a4 allroad",  volume_engine="2",  ещё...}
 ]
-</source>
+</pre>
 
 Выберем все модели a4 марки audi с полным приводом (<a target="_blank" href="http://jsfiddle.net/4StSw/4/">попробовать</a>):
 
-<source lang="javascript">
+<pre>
 cars.find({ brand: "audi", model: "%a4%", awd:"да" })
 
 //результат:
 [
 	{ brand="audi",  model="a4 allroad",  volume_engine="2",  ещё...}
 ]
-</source>
+</pre>
 
 - тоже самое, но выборка идёт по очереди (<a target="_blank" href="http://jsfiddle.net/4StSw/5/">попробовать</a>):
 
-<source lang="javascript">
+<pre>
 cars.find({ brand: "audi" }).find({ model: "%a4%" }).find({ awd: "да" })
 
 //результат:
 [
 	{ brand="audi",  model="a4 allroad",  volume_engine="2",  ещё...}
 ]
-</source>
+</pre>
 
 А теперь найдем все авто с мощностью двигателя больше 200 лошадок (<a target="_blank" href="http://jsfiddle.net/4StSw/6/">попробовать</a>):
 
-<source lang="javascript">
+<pre>
 cars.find({ hp: ">=200" })
 
 //результат:
@@ -117,11 +117,11 @@ cars.find({ hp: ">=200" })
 	{ brand="audi",  model="a4 allroad",  volume_engine="2",  ещё...}, 
 	{ brand="bmw",  model="5 Series", volume_engine="3",  ещё...}
 ]
-</source>
+</pre>
 
 Выберем двух и трёхлитровые машины (<a target="_blank" href="http://jsfiddle.net/4StSw/7/">попробовать</a>):
 
-<source lang="javascript">
+<pre>
 cars.find({ volume_engine: ["2","3"] })
 
 //результат:
@@ -130,11 +130,11 @@ cars.find({ volume_engine: ["2","3"] })
 	{ brand="audi",  model="a6",  volume_engine="2",  ещё...}, 
 	{ brand="bmw",  model="5 Series",  volume_engine="3",  ещё...}
 ]
-</source>
+</pre>
 
 Выберем двух и трёхлитровые машины фирмы audi (<a target="_blank" href="http://jsfiddle.net/4StSw/8/">попробовать</a>):
 
-<source lang="javascript">
+<pre>
 cars.find({ brand:"audi", volume_engine:["2","3"] })
 
 //результат:
@@ -142,11 +142,11 @@ cars.find({ brand:"audi", volume_engine:["2","3"] })
 	{ brand="audi",  model="a4 allroad",  volume_engine="2",  ещё...}, 
 	{ brand="audi",  model="a6",  volume_engine="2",  ещё...}
 ]
-</source>
+</pre>
 
 Выберем все машины у которых объём двигателя строго меньше 2ух литров и больше или равен 3ём (<a target="_blank" href="http://jsfiddle.net/4StSw/9/">попробовать</a>):
 
-<source lang="javascript">
+<pre>
 cars.find({volume_engine:["<2",">=3"] })
 
 //результат:
@@ -156,7 +156,7 @@ cars.find({volume_engine:["<2",">=3"] })
 	{ brand="bmw",  model="5 Series",  volume_engine="3",  ещё...},
 	{ brand="volkswagen",  model="passat",  volume_engine="1.8",  ещё...}
 ]
-</source>
+</pre>
 
 Думаю суть понятна. Метод find из исходного массива выбирает объекты, удовлетворяющие условиям, которые передаются методу, в качестве параметров. На выходе получается обычный массив объектов, и из него снова можно выбирать данные: cars.find({...}).find({...}).find({...}).find({...});
 
