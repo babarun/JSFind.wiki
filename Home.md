@@ -6,7 +6,7 @@
 
 Для демонстрации подготовил вот такой простой массивчик(автолюбителям посвещается):
 
-<source lang="JavaScript">
+`
 var cars=[
 			{
 				brand: 'audi',		//фирма производитель
@@ -57,11 +57,11 @@ var cars=[
 				automat: 'да',		//автомат [да/нет]
 			},
 ]
-</source>
+`
 
 Начнём сразу с примеров. Не обращайте внимание на "ещё..." - осталось от console.log(). Для начала выберем из массива все автомобили марки audi (<a target="_blank" href="http://jsfiddle.net/4StSw/2/">попробовать</a>):
 
-<source lang="JavaScript">
+`
 cars.find({ brand:"audi"})
 
 //результат:
@@ -70,7 +70,7 @@ cars.find({ brand:"audi"})
 	{ brand="audi",  model="a4 allroad",  volume_engine="2",  ещё...},
 	{ brand="audi",  model="a6",  volume_engine="2",  ещё...}
 ]
-</source>
+`
 
 
 Выберем все модели a4 марки audi (<a target="_blank" href="http://jsfiddle.net/4StSw/3/">попробовать</a>):
